@@ -8,10 +8,10 @@ Stavy: `todo` · `doing` · `done` · `blocked`
 
 | # | Úkol | Stav |
 |---|------|------|
-| 001 | Kostra repa, composer, service provider, README | todo |
-| 002 | DTO, enumy, `Credentials`, `AccountNumber`, `Iban`, `Symbols`, `MinorAmount` | todo |
-| 003 | Otisky pohybů a výpis (`Fingerprint`, `Transaction::fingerprint()`, `Statement`) | todo |
-| 004 | Data pro zůstatky, seznam účtů a platební příkazy | todo |
+| 001 | Kostra repa, composer, service provider, README | done |
+| 002 | DTO, enumy, `Credentials`, `AccountNumber`, `Iban`, `Symbols`, `MinorAmount` | done |
+| 003 | Otisky pohybů a výpis (`Fingerprint`, `Transaction::fingerprint()`, `Statement`) | done |
+| 004 | Data pro zůstatky, seznam účtů a platební příkazy | done |
 | 005 | Rozhraní schopností, `BankManager`, facade, registr parserů, výjimky | todo |
 | 006 | `TokenThrottle` a `FakeBankDriver` | todo |
 | 007 | Vydání 1.0.0 | todo |
