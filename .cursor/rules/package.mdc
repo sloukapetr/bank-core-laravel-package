@@ -1,0 +1,9 @@
+---
+description: Pravidla pro vývoj balíčku sloukapetr/bank-core-laravel-package (společné bankovní jádro)
+globs: src/**,config/**,tests/**,README.md,CHANGELOG.md,composer.json
+alwaysApply: true
+---
+
+Pravidla: @.ai/rules/package.md
+Kontrakt (veřejné API): @.ai/specs/contract.md
+Přehled úkolů: @.ai/tasks/README.md
