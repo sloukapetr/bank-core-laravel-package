@@ -65,11 +65,120 @@ A movement with a bank id is hashed as `v1|id|{account}|{externalId}`. The amoun
 
 The package does not decide who may submit a payment.
 
+## Choosing a bank
+
+`Bank::capabilities()` lists every registered driver and the capabilities it implements. `Bank::supports('example', Capability::Payments)` is false when that driver cannot submit payments. `Bank::payments('example')` then throws `UnsupportedCapability`. An unknown name throws `UnknownSource`.
+
+```php
+use SloukaPetr\Bank\Enums\Capability;
+use SloukaPetr\Bank\Facades\Bank;
+
+Bank::capabilities();
+Bank::supports('example', Capability::Payments);
+$movements = Bank::source('example')->fetch($account);
+```
+
+## Writing a driver
+
+Register the driver from your own service provider. `callAfterResolving()` runs whether this package's provider was registered before yours or after it. `Bank::extend()` in `boot()` is safe too, because every provider has been registered by then.
+
+```php
+use Illuminate\Support\ServiceProvider;
+use SloukaPetr\Bank\BankManager;
+use SloukaPetr\Bank\Contracts\BalanceSource;
+use SloukaPetr\Bank\Contracts\TransactionSource;
+use SloukaPetr\Bank\Enums\Capability;
+use SloukaPetr\Bank\Support\Capabilities;
+
+final class ExampleDriver implements TransactionSource, BalanceSource
+{
+    public function name(): string
+    {
+        return 'example';
+    }
+
+    public function capabilities(): array
+    {
+        return Capabilities::fromInterfaces($this);
+    }
+
+    public function supports(Capability $capability): bool
+    {
+        return in_array($capability, $this->capabilities(), true);
+    }
+
+    // verify(), fetch(), and balance()
+}
+
+final class ExampleServiceProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        $this->callAfterResolving(BankManager::class, function (BankManager $bank): void {
+            $bank->extend('example', fn () => new ExampleDriver);
+        });
+    }
+}
+```
+
+`capabilities()` must list exactly the interfaces the class implements. The manager checks that the first time the driver is created.
+
+## Parsing statements
+
+Parsers live in their own packages. Register one and let the core pick the first parser whose `supports()` returns true. The file is not part of the error when none match.
+
+```php
+Bank::parsers()->register(new ExampleParser);
+$statements = Bank::parse($contents);
+```
+
+## Throttling
+
+Drivers that share a token limit call `TokenThrottle`. Pass `Credentials::fingerprint()`, never the token. Cache and lock keys are `bank:throttle:{fingerprint}` and `bank:throttle-lock:{fingerprint}`.
+
+`run()` holds a cache lock, waits until the previous call is `interval` seconds old, runs the callback, then reserves the next interval. The wait uses Laravel `Sleep`, so tests can call `Sleep::fake()`. If the wait would be longer than `bank.throttle.max_wait` (35 seconds), `run()` throws `RateLimited` and does not call the bank. `penalize($seconds)` is for a bank that answers "too soon" (Fio HTTP 409): the next `run()` waits that long.
+
+The lock uses the cache store from `bank.throttle.store` (`BANK_THROTTLE_STORE`). An empty value uses the application's default store. The store must support locks (`redis`, `database`, `file`, or `array`).
+
+```php
+use SloukaPetr\Bank\Throttle\TokenThrottle;
+
+$throttle = TokenThrottle::for($account->credentials->fingerprint(), 30);
+
+$throttle->run(function () {
+    // one request for this token
+});
+```
+
 ## Contract
 
 The public API is described in [`.ai/specs/contract.md`](.ai/specs/contract.md).
 
 ## Testing
+
+`Bank::fake()` replaces registered drivers and returns `FakeBankManager`. A value is either a `FakeBankDriver` or a list of `Transaction` objects. Statement parsers stay registered.
+
+```php
+use SloukaPetr\Bank\Enums\Capability;
+use SloukaPetr\Bank\Facades\Bank;
+use SloukaPetr\Bank\Testing\FakeBankDriver;
+
+$driver = FakeBankDriver::make()
+    ->withTransactions([$movement])
+    ->acceptPayments();
+$driver->capabilities(Capability::Transactions);
+
+Bank::fake(['fio' => $driver]);
+
+Bank::source('fio')->fetch($account);
+Bank::assertFetched('fio');
+```
+
+`capabilities()` with arguments limits what that fake exposes. `Bank::payments('fio')` then throws `UnsupportedCapability`. Called without arguments it returns the current list, because `BankDriver::capabilities()` has to return that list, so the limiter does not return `$this`.
+
+`acceptPayments()` makes `submit()` return `AwaitingAuthorization`. `rejectPayments($messages)` throws `PaymentRejected`. `failWith($exception)` throws that exception on the next call. `cursorAfterFetch()`, `withAccount()`, `withAccounts()`, `withBalance()`, and `withStatement()` set the other reads. Recorded accounts and payment batches do not keep `Credentials`. `recordedLog()` returns those stored calls.
+
+Assertions before `Bank::fake()` throw `LogicException`.
 
 ```bash
 composer test

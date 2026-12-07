@@ -12,8 +12,8 @@ Stavy: `todo` · `doing` · `done` · `blocked`
 | 002 | DTO, enumy, `Credentials`, `AccountNumber`, `Iban`, `Symbols`, `MinorAmount` | done |
 | 003 | Otisky pohybů a výpis (`Fingerprint`, `Transaction::fingerprint()`, `Statement`) | done |
 | 004 | Data pro zůstatky, seznam účtů a platební příkazy | done |
-| 005 | Rozhraní schopností, `BankManager`, facade, registr parserů, výjimky | todo |
-| 006 | `TokenThrottle` a `FakeBankDriver` | todo |
+| 005 | Rozhraní schopností, `BankManager`, facade, registr parserů, výjimky | done |
+| 006 | `TokenThrottle` a `FakeBankDriver` | done |
 | 007 | Vydání 1.0.0 | todo |
 
 Pořadí: 001 → 002 → 003 → 004 → 005 → 006 → 007. Na vydání 1.0.0 čekají `bank-statements-laravel-package`, `fio-laravel-package` a `moneta-laravel-package` 012.
