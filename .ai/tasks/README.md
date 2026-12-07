@@ -14,7 +14,7 @@ Stavy: `todo` · `doing` · `done` · `blocked`
 | 004 | Data pro zůstatky, seznam účtů a platební příkazy | done |
 | 005 | Rozhraní schopností, `BankManager`, facade, registr parserů, výjimky | done |
 | 006 | `TokenThrottle` a `FakeBankDriver` | done |
-| 007 | Vydání 1.0.0 | todo |
+| 007 | Vydání 1.0.0 | done |
 
 Pořadí: 001 → 002 → 003 → 004 → 005 → 006 → 007. Na vydání 1.0.0 čekají `bank-statements-laravel-package`, `fio-laravel-package` a `moneta-laravel-package` 012.
 

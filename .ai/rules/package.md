@@ -4,7 +4,7 @@ Balíček: `sloukapetr/bank-core-laravel-package`, namespace `SloukaPetr\Bank`. 
 
 Rozhodnutí Petra (22. 11. 2026): balíčky bank umí všechno, co jejich API dovolí. Kdo smí kterou schopnost použít, řeší aplikace – **jádro žádná oprávnění nezná**.
 
-Podpora: PHP `^8.3`, Laravel 13 (`illuminate/*: ^13.0`, `orchestra/testbench: ^11.0`). CI na PHP 8.3 a 8.5. Vydané verze: zatím žádná (první bude `1.0.0`). Dodržuj SemVer.
+Podpora: PHP `^8.3`, Laravel 13 (`illuminate/*: ^13.0`, `orchestra/testbench: ^11.0`). CI na PHP 8.3 a 8.5. Vydané verze: `1.0.0`. Dodržuj SemVer.
 
 Zdroj pravdy o veřejném API: `.ai/specs/contract.md`. Co v kontraktu není, nevymýšlej a napiš jako otázku do shrnutí. Kontrakt měníš jen tehdy, když to úkol výslovně říká.
 

@@ -6,6 +6,8 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-07
+
 ### Added
 
 - Package skeleton for Laravel 13: Composer metadata, `BankServiceProvider`, published `config/bank.php`, and a Testbench check that `bank.throttle.max_wait` defaults to 35.
