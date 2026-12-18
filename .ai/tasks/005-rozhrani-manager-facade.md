@@ -33,3 +33,10 @@ Ovladače bank a parsery výpisů se zaregistrují do jádra. Aplikace přes fac
 
 ## Po dokončení
 Stav do `.ai/tasks/README.md`, CHANGELOG, shrnutí, necommitovat.
+
+## Zpráva pro Clauda
+_Doplněno zpětně 18. 12. 2026._
+- **Stav:** done
+- **Co je hotové:** Ovladače bank a parsery výpisů se zaregistrují do jádra. Aplikace přes facade Bank vybere banku, zjistí, co umí (capabilities()), a použije ji jednotně – pro pohyby, výpisy, zůstatky, seznam účtů i platby.
+- **Odchylky:** nesoulad — stav v README je done, commit `^005:` v gitu není (doplněno zpětně)
+- **Commit:** nenalezen

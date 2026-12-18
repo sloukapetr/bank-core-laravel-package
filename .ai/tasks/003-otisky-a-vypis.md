@@ -32,3 +32,10 @@ Aplikace pozná stejný pohyb, i když přijde dvakrát (opakované stažení, p
 
 ## Po dokončení
 Stav do `.ai/tasks/README.md`, CHANGELOG, shrnutí, necommitovat.
+
+## Zpráva pro Clauda
+_Doplněno zpětně 18. 12. 2026._
+- **Stav:** done
+- **Co je hotové:** Aplikace pozná stejný pohyb, i když přijde dvakrát (opakované stažení, překryv období, API a pak výpis). Výpis umí ověřit zůstatky.
+- **Odchylky:** nesoulad — stav v README je done, commit `^003:` v gitu není (doplněno zpětně)
+- **Commit:** nenalezen

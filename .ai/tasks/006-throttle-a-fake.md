@@ -35,3 +35,10 @@ Ovladače bank s limitem na token (Fio: 1 dotaz za 30 s) nikdy nepustí dva dota
 
 ## Po dokončení
 Stav do `.ai/tasks/README.md`, CHANGELOG, shrnutí, necommitovat.
+
+## Zpráva pro Clauda
+_Doplněno zpětně 18. 12. 2026._
+- **Stav:** done
+- **Co je hotové:** Ovladače bank s limitem na token (Fio: 1 dotaz za 30 s) nikdy nepustí dva dotazy najednou ani příliš brzy. Aplikace testuje synchronizaci i zadávání plateb bez sítě přes Bank::fake().
+- **Odchylky:** nesoulad — stav v README je done, commit `^006:` v gitu není (doplněno zpětně)
+- **Commit:** nenalezen

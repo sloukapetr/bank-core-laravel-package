@@ -41,3 +41,10 @@ Prázdný, ale funkční Laravel 13 balíček `sloukapetr/bank-core-laravel-pack
 
 ## Po dokončení
 Stav do `.ai/tasks/README.md`, krátké shrnutí, necommitovat.
+
+## Zpráva pro Clauda
+_Doplněno zpětně 18. 12. 2026._
+- **Stav:** done
+- **Co je hotové:** Prázdný, ale funkční Laravel 13 balíček sloukapetr/bank-core-laravel-package: instaluje se, CI projde, service provider se načte.
+- **Odchylky:** nesoulad — stav v README je done, commit `^001:` v gitu není (doplněno zpětně)
+- **Commit:** nenalezen

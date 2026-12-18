@@ -29,3 +29,10 @@ Jádro umí popsat všechno, co bankovní API běžně nabízí, nejen pohyby: z
 
 ## Po dokončení
 Stav do `.ai/tasks/README.md`, CHANGELOG, shrnutí, necommitovat.
+
+## Zpráva pro Clauda
+_Doplněno zpětně 18. 12. 2026._
+- **Stav:** done
+- **Co je hotové:** Jádro umí popsat všechno, co bankovní API běžně nabízí, nejen pohyby: zůstatek, účty dostupné tokenu a dávku platebních příkazů k autorizaci v bankovnictví. Ovladače bank (Fio, Moneta, další) pak mluví stejným jazykem i u plateb.
+- **Odchylky:** nesoulad — stav v README je done, commit `^004:` v gitu není (doplněno zpětně)
+- **Commit:** nenalezen
